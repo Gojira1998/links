@@ -1,3 +1,8 @@
 _*.png
 __pycache__/
 _shots/
+_backup_ln_0312/
+_sprites_novos/
+img/ln/_*.jpg
+img/jga.svg
+gerar_v2.py

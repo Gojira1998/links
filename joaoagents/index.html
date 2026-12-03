@@ -7,152 +7,134 @@
 <meta name="description" content="I build real AI agents with Claude Code. Screen, errors and results, no hype.">
 <meta property="og:title" content="João Agents">
 <meta property="og:description" content="I build real AI agents with Claude Code. Screen, errors and results, no hype.">
-<meta name="theme-color" content="#030c0a">
-<link rel="preload" as="image" href="../img/ja-bg.webp">
+<meta name="theme-color" content="#0B0B0C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#030c0a;--ink:#e6f7f1;--sub:#9cc3b6;--ac:#5cf2c0;--ac2:#b8ffe6;--ac3:#16a37a;--glass:rgba(4,20,16,.70);--line:rgba(92,242,192,.22);--hero-ink:#02130d;--fimg:url(../img/ja-bg.webp);}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--bg);overflow-x:clip}
-body{min-height:100vh;min-height:100dvh;color:var(--ink);font-family:'JetBrains Mono',monospace;background:var(--bg);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-img{display:block}
-/* L0 fundo com textura (imagem) */
-.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bgw{position:absolute;inset:-6%;will-change:transform}
-.bgw img{width:100%;height:100%;object-fit:cover;animation:drift 38s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-2%,0)}}
-.tone{position:absolute;inset:0}
-.wm{position:absolute;inset:0;will-change:transform}
-.dust i{position:absolute;bottom:-10px;border-radius:50%;opacity:0;animation:sobe linear infinite}
-@keyframes sobe{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate3d(var(--dx),-105vh,0);opacity:0}}
-@keyframes cai{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(var(--dx),110vh,0) rotate(220deg);opacity:0}}
-.grain{position:fixed;inset:-50%;z-index:30;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-main{position:relative;z-index:2;overflow-x:clip;width:100%;max-width:440px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px 40px}
-/* PALCO: forma gigante + objetos + avatar */
-.stage{position:relative;height:300px;margin:0 -18px 4px}
-.lyr{position:absolute;inset:0;will-change:transform}
-.forma{position:absolute;left:50%;top:16px;width:264px;height:264px;margin-left:-132px}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
-.glow{position:absolute;left:50%;top:150px;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(closest-side,var(--glowc,rgba(255,140,60,.75)),transparent);filter:blur(14px);animation:breath 4.6s ease-in-out infinite}
-@keyframes breath{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-.av{position:absolute;left:50%;top:150px;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;overflow:hidden;z-index:3;animation:pop .8s cubic-bezier(.2,1.3,.4,1) both}
-.av img{width:100%;height:100%;object-fit:cover}
-.av.px img{image-rendering:pixelated}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.ob{position:absolute;z-index:2}
-.ob>span,.ob>img{display:block;animation:boia var(--t) ease-in-out infinite alternate}
-.ob img{width:100%;height:auto}
-.ob.f{z-index:5}
-.orb{display:block;border-radius:50%;box-shadow:inset -6px -8px 16px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.28)}
-@keyframes boia{from{transform:translate3d(0,-7px,0) rotate(var(--r))}to{transform:translate3d(0,9px,0) rotate(calc(var(--r) + 6deg))}}
-.fog{position:absolute;left:-20px;right:-20px;bottom:-26px;height:110px;z-index:4;pointer-events:none}
-/* TEXTO */
-header{text-align:center;margin-bottom:22px;position:relative;z-index:6}
-h1{position:relative;z-index:6;font-family:'Space Grotesk',sans-serif;white-space:nowrap;line-height:1;display:block;margin:0 auto 8px}
-h1 .tag{display:inline-block;vertical-align:.5em}
-.hd{color:var(--sub);font-size:14px;font-weight:500;margin-bottom:12px}
-.bio{font-size:15.5px;line-height:1.5;max-width:340px;margin:0 auto 14px;text-wrap:balance}
-.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-/* BOTOES */
-nav{display:flex;flex-direction:column;gap:12px;position:relative;z-index:6}
-.btn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 16px;color:inherit;text-decoration:none;background:var(--glass);border:1px solid var(--line);border-radius:16px;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease}
-.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
-.btn:hover:before,.btn:focus-visible:before{transform:translateX(120%)}
-.btn:hover{transform:translateY(-3px);border-color:var(--ac)}
-.btn:active{transform:scale(.97);transition-duration:.08s}
-.btn .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
-.btn:hover .ic{transform:rotate(-8deg) scale(1.08)}
-.btn .ic svg{width:24px;height:24px}
-.btn .tx{flex:1;min-width:0}
-.btn .tt{display:block;font-weight:700;font-size:16px;line-height:1.25}
-.btn .ds{display:block;font-size:13px;color:var(--sub);margin-top:2px}
-.btn .ar{width:20px;height:20px;flex:none;opacity:.75;transition:transform .2s ease}
-.btn:hover .ar{transform:translate(3px,-3px);opacity:1}
-.btn.hero{padding:18px;border:0}
-.btn.hero .tt{font-size:17.5px}
-.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+main{position:relative;z-index:2;width:100%;max-width:460px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 44px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.bt{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r,16px);transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,background .22s ease}
+.bt:hover{transform:translateY(-3px);border-color:var(--ac)}
+.bt:active{transform:scale(.97);transition-duration:.08s}
+.bt .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--icbg);color:var(--ac)}
+.bt .ic svg{width:24px;height:24px}
+.bt .tx{flex:1;min-width:0}
+.bt .tt{display:block;font-weight:700;font-size:16px;line-height:1.25}
+.bt .ds{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.bt .ar{width:20px;height:20px;flex:none;opacity:.7;transition:transform .2s ease}
+.bt:hover .ar{transform:translate(3px,-3px);opacity:1}
+.lista{display:flex;flex-direction:column;gap:11px}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(1);opacity:0}}
-.sec{font-size:13px;font-weight:600;color:var(--sub);margin:20px 4px 0}
-footer{text-align:center;color:var(--sub);font-size:12.5px;line-height:1.5;margin-top:30px;position:relative;z-index:6}
-footer small{display:block;opacity:.75;margin-top:6px;font-size:11px}
-/* cascata */
-.rv{opacity:0;transform:translateY(14px);animation:rv .7s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes rv{to{opacity:1;transform:none}}
-.btn:focus-visible,.eb:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.dust{display:none}}
+.rot{font-size:12.5px;font-weight:600;color:var(--sub);margin:30px 2px 12px}
+footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.55;margin-top:34px}
+footer small{display:block;opacity:.7;margin-top:6px;font-size:11px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+/* oferta: borda conica que gira (cartao de venda do estudo) */
+.oferta{position:relative;border-radius:22px;padding:2px;isolation:isolate;overflow:hidden}
+.oferta:before{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 55%,var(--ac2) 70%,var(--ac) 80%,transparent 92%);animation:gira 4.5s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.oferta>.in{border-radius:20px;background:var(--of-bg);padding:18px}
+.oferta ul{list-style:none;display:grid;gap:8px;margin:14px 0 16px}
+.oferta li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4}
+.oferta li svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--ok)}
+.cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;animation:pulso 2.6s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 var(--pulso)}50%{box-shadow:0 0 0 10px transparent}}
+.fita{overflow:hidden;margin:26px -18px 0;padding:11px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.fita>div{display:flex;width:max-content;animation:corre 26s linear infinite}
+.fita span{white-space:nowrap;padding:0 14px}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (min-width:960px){main{max-width:1140px;display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:80px;align-items:start;padding:72px 48px 64px}.esq{position:sticky;top:56px}.dir{padding-top:8px}.dir>.rot:first-child{margin-top:0}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 
-.tone{background:linear-gradient(180deg,rgba(3,12,10,.5) 0%,rgba(3,12,10,.45) 26%,rgba(3,12,10,.78) 40%,rgba(3,12,10,.88) 60%,rgba(3,12,10,.95) 100%)}
-.bgw img{filter:blur(1.5px)}
-.forma{width:290px;height:228px;margin-left:-145px;top:36px;border-radius:16px;background:var(--fimg) 50% 40%/170% auto;border:1px solid rgba(92,242,192,.45);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 50px rgba(92,242,192,.22);transform:perspective(700px) rotateX(10deg);overflow:hidden}
-.forma:before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:rgba(3,12,10,.85);border-bottom:1px solid rgba(92,242,192,.3)}
-.forma i{position:absolute;top:9px;width:9px;height:9px;border-radius:50%;z-index:1}
-.forma:after{content:"";position:absolute;inset:26px 0 0;background:repeating-linear-gradient(0deg,rgba(3,12,10,.28) 0 2px,transparent 2px 4px),linear-gradient(180deg,transparent 40%,rgba(3,12,10,.7));animation:scan 7s linear infinite}
-@keyframes scan{to{background-position:0 40px,0 0}}
-.ring.r1{width:330px;height:268px;border-radius:22px;border:1px solid rgba(92,242,192,.28);top:160px}
-.ring.r2{display:none}
-.av{border-radius:22px;top:160px;width:128px;height:128px;margin:-64px 0 0 -64px;box-shadow:0 0 0 2px var(--ac),0 0 0 7px rgba(3,12,10,.85),0 0 46px rgba(92,242,192,.5)}
-.glow{--glowc:rgba(92,242,192,.6);top:160px}
-.fog{background:radial-gradient(60% 100% at 50% 100%,rgba(3,12,10,.95),transparent 75%)}
-h1{font-size:46px;font-weight:700;letter-spacing:-1.5px;color:var(--ink)}
-h1:after{content:"_";color:var(--ac);animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.bio:before{content:"> ";color:var(--ac)}
-.bio{font-size:14px}
-.chip{color:var(--ac)}
-.btn{border-radius:12px}
-.btn .ic{background:rgba(92,242,192,.1);color:var(--ac);border:1px solid rgba(92,242,192,.25)}
-.btn .tt{font-family:'Space Grotesk',sans-serif}
-.btn.hero{background:linear-gradient(120deg,#8ff8d4,var(--ac) 45%,#2fd69e);color:var(--hero-ink);box-shadow:0 16px 44px rgba(92,242,192,.3)}
-.btn.hero .ds{color:#0b4a34}.btn.hero .ic{background:#02130d;color:var(--ac);border:0}
+:root{--bg:#0B0B0C;--ink:#F6F5F3;--sub:#A9A49C;--ac:#F7A04A;--ac2:#FFD08A;--ok:#F7A04A;--card:#141414;--line:#262421;--icbg:rgba(247,160,74,.12);--of-bg:#121212;--pulso:rgba(229,120,27,.5);--r:16px}
+body{font-family:'IBM Plex Sans',sans-serif;background:radial-gradient(80% 42% at 50% 0,#2a1a0c 0,transparent 72%),var(--bg)}
+.prata{background:linear-gradient(180deg,#fff 0,#d9d6d0 55%,#9c978f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topo{text-align:center}
+.av{position:relative;width:118px;height:118px;margin:8px auto 16px}
+.av:before{content:"";position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(140deg,#FFD08A,#F7A04A 45%,#E5781B);box-shadow:0 0 40px rgba(247,160,74,.35)}
+.av img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg);image-rendering:var(--ir,auto)}
+.nome{font-weight:600;font-size:26px;letter-spacing:-.5px}
+.hd{color:var(--sub);font:500 12.5px 'IBM Plex Mono',monospace;margin-top:4px}
+h1{font-weight:300;font-size:clamp(34px,9.6vw,44px);line-height:1.02;letter-spacing:-1.5px;margin:22px 0 0}
+h1 em{display:block;font-family:'IBM Plex Serif',serif;font-style:italic;font-weight:500;color:var(--ac);letter-spacing:-1px}
+.bio{font-size:15px;line-height:1.55;color:#cfc9c0;max-width:36ch;margin:12px auto 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+.chips b{font:500 11.5px 'IBM Plex Mono',monospace;color:var(--ac2);padding:5px 10px;border-radius:999px;border:1px solid rgba(247,160,74,.3);background:rgba(247,160,74,.06)}
+.bonus{display:grid;gap:12px;margin-top:28px}
+.oferta .k{display:inline-block;font:600 11.5px 'IBM Plex Mono',monospace;color:#1a0d00;background:linear-gradient(100deg,#FFD08A,#F7A04A 45%,#E5781B);padding:4px 9px;border-radius:999px}
+.oferta h2{font-weight:600;font-size:23px;letter-spacing:-.5px;line-height:1.15;margin:10px 0 6px}
+.oferta p{font-size:14px;line-height:1.5;color:var(--sub)}
+.preco{display:flex;align-items:baseline;gap:8px;margin:0 0 12px}
+.preco b{font-size:30px;font-weight:600;letter-spacing:-1px}
+.preco span{font-size:12.5px;color:var(--sub)}
+.cta{background:linear-gradient(100deg,#FFD08A,#F7A04A 45%,#E5781B);color:#1a0d00;font-weight:700}
+.bt .tt{font-weight:600}
+.jga{position:relative;margin-top:34px;border-radius:22px;padding:22px 18px 18px;background:linear-gradient(160deg,#1b1209,#0f0f10 60%);border:1px solid #3a2612;overflow:hidden}
+.jga:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,160,74,.35),transparent);pointer-events:none}
+.jga .lg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.5px}
+.jga .lg svg{width:34px;height:34px}
+.jga h2{font-weight:300;font-size:27px;line-height:1.08;letter-spacing:-1px;margin:14px 0 8px}
+.jga h2 em{font-family:'IBM Plex Serif',serif;font-style:italic;font-weight:500;color:var(--ac)}
+.jga p{font-size:14px;line-height:1.55;color:#cfc9c0}
+.jga ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.jga li{font:500 11.5px 'IBM Plex Mono',monospace;color:#e8e2d8;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.jga .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jga a{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none}
+.jga a.um{background:linear-gradient(100deg,#FFD08A,#F7A04A 45%,#E5781B);color:#1a0d00}
+.jga a.dois{background:#1c1c1c;border:1px solid #333;color:var(--ink)}
+.jga a svg{width:18px;height:18px}
+@media (min-width:960px){.topo{text-align:left}.av{margin:0 0 20px;width:132px;height:132px}.nome{font-size:30px}
+ h1{font-size:76px;letter-spacing:-3px;margin-top:30px}.bio{font-size:18px;margin:18px 0 0;max-width:42ch}.chips{justify-content:flex-start}
+ .bonus{margin-top:0}}
 </style>
 </head>
 <body>
-<div class="scene" aria-hidden="true">
- <div class="bgw" data-d=".35"><img src="../img/ja-bg.webp" alt="" fetchpriority="high"></div>
- <div class="tone"></div>
- <div class="wm" data-d=".7"><div style="position:absolute;inset:0;background:linear-gradient(rgba(92,242,192,.07) 1px,transparent 1px) 0 0/100% 30px,linear-gradient(90deg,rgba(92,242,192,.05) 1px,transparent 1px) 0 0/30px 100%;-webkit-mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)"></div><svg width="440" height="1000" viewBox="0 0 440 1000" style="position:absolute;left:50%;margin-left:-220px;top:0;opacity:.14" fill="none" stroke="#5cf2c0" stroke-width="2"><path d="M40 80 l-30 40 l30 40 M400 520 l30 40 l-30 40 M70 760 l30 -60"/><rect x="330" y="60" width="90" height="90" rx="14"/><rect x="10" y="560" width="60" height="60" rx="10"/></svg></div>
- <div class="dust"><i style="left:7.2%;width:4px;height:4px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 6px #b8ffe6;--o:0.71;--dx:-34px;animation-name:sobe;animation-duration:13.2s;animation-delay:-15.4s"></i><i style="left:77.3%;width:4px;height:4px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 6px #b8ffe6;--o:0.69;--dx:39px;animation-name:sobe;animation-duration:15.4s;animation-delay:-13.7s"></i><i style="left:48.4%;width:5px;height:5px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 8px #b8ffe6;--o:0.65;--dx:36px;animation-name:sobe;animation-duration:9.0s;animation-delay:-17.4s"></i><i style="left:74.5%;width:3px;height:3px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 4px #b8ffe6;--o:0.58;--dx:-24px;animation-name:sobe;animation-duration:10.7s;animation-delay:-15.1s"></i><i style="left:76.3%;width:4px;height:4px;border-radius:1px;background:#5cf2c0;box-shadow:0 0 6px #5cf2c0;--o:0.43;--dx:12px;animation-name:sobe;animation-duration:10.5s;animation-delay:-12.1s"></i><i style="left:37.0%;width:5px;height:5px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 8px #b8ffe6;--o:0.63;--dx:23px;animation-name:sobe;animation-duration:10.6s;animation-delay:-13.8s"></i><i style="left:76.7%;width:4px;height:4px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 6px #b8ffe6;--o:0.42;--dx:-4px;animation-name:sobe;animation-duration:14.9s;animation-delay:-0.8s"></i><i style="left:28.7%;width:3px;height:3px;border-radius:1px;background:#5cf2c0;box-shadow:0 0 4px #5cf2c0;--o:0.80;--dx:3px;animation-name:sobe;animation-duration:17.2s;animation-delay:-14.8s"></i><i style="left:64.7%;width:5px;height:5px;border-radius:1px;background:#5cf2c0;box-shadow:0 0 8px #5cf2c0;--o:0.83;--dx:18px;animation-name:sobe;animation-duration:16.3s;animation-delay:-12.0s"></i><i style="left:15.2%;width:4px;height:4px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 6px #b8ffe6;--o:0.66;--dx:-31px;animation-name:sobe;animation-duration:10.0s;animation-delay:-9.0s"></i><i style="left:2.5%;width:3px;height:3px;border-radius:1px;background:#5cf2c0;box-shadow:0 0 4px #5cf2c0;--o:0.77;--dx:35px;animation-name:sobe;animation-duration:11.6s;animation-delay:-3.1s"></i><i style="left:90.3%;width:7px;height:7px;border-radius:1px;background:#5cf2c0;box-shadow:0 0 12px #5cf2c0;--o:0.81;--dx:6px;animation-name:sobe;animation-duration:12.4s;animation-delay:-8.2s"></i><i style="left:61.4%;width:6px;height:6px;border-radius:1px;background:#5cf2c0;box-shadow:0 0 10px #5cf2c0;--o:0.78;--dx:3px;animation-name:sobe;animation-duration:13.2s;animation-delay:-8.1s"></i><i style="left:4.5%;width:7px;height:7px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 12px #b8ffe6;--o:0.78;--dx:30px;animation-name:sobe;animation-duration:12.6s;animation-delay:-3.2s"></i><i style="left:38.9%;width:6px;height:6px;border-radius:1px;background:#b8ffe6;box-shadow:0 0 10px #b8ffe6;--o:0.68;--dx:37px;animation-name:sobe;animation-duration:12.4s;animation-delay:-7.3s"></i><i style="left:68.1%;width:7px;height:7px;border-radius:1px;background:#5cf2c0;box-shadow:0 0 12px #5cf2c0;--o:0.66;--dx:12px;animation-name:sobe;animation-duration:16.3s;animation-delay:-15.4s"></i></div>
-</div>
 <main>
-<header>
- <div class="stage" aria-hidden="false">
-  <div class="lyr" data-d=".5" aria-hidden="true"><div class="forma"><i style="left:12px;background:#ff6b6b"></i><i style="left:27px;background:#ffd166"></i><i style="left:42px;background:#5cf2c0"></i></div><div class="ring r1"></div></div>
-  <div class="lyr" data-d=".9" aria-hidden="true"><div class="ob b" style="left:-4%;top:34px;width:96px;filter:blur(0.5px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:-9deg;--t:7s"><span><svg viewBox="0 0 120 78" width="96" height="62"><rect x="1" y="1" width="118" height="76" rx="9" fill="rgba(6,22,18,.82)" stroke="#5cf2c0" stroke-opacity=".55"/><circle cx="11" cy="10" r="2.6" fill="#ff6b6b"/><circle cx="19" cy="10" r="2.6" fill="#ffd166"/><circle cx="27" cy="10" r="2.6" fill="#5cf2c0"/><rect x="10" y="24" width="46" height="5" rx="2.5" fill="#5cf2c0"/><rect x="60" y="24" width="30" height="5" rx="2.5" fill="#5cf2c0" opacity=".45"/><rect x="16" y="36" width="70" height="5" rx="2.5" fill="#e6f7f1" opacity=".55"/><rect x="16" y="48" width="52" height="5" rx="2.5" fill="#e6f7f1" opacity=".35"/><rect x="10" y="60" width="8" height="6" rx="1" fill="#5cf2c0"/></svg></span></div><div class="ob b" style="left:84%;top:22px;width:52px;filter:blur(1px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:0deg;--t:9s"><span><svg viewBox="0 0 100 100" width="52" height="52"><g fill="none" stroke="#5cf2c0" stroke-width="2.4" stroke-linejoin="round"><path d="M50 8 L88 28 L88 72 L50 92 L12 72 L12 28Z"/><path d="M12 28 L50 48 L88 28 M50 48 L50 92"/></g><path d="M50 8 L88 28 L50 48 L12 28Z" fill="#5cf2c0" opacity=".18"/></svg></span></div><div class="ob b" style="left:10%;top:214px;width:30px;filter:blur(1px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:0deg;--t:5s"><span class="orb" style="width:30px;height:30px;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#b8ffe6 22%,#0f6b52 78%)"></span></div><div class="ob b" style="left:78%;top:186px;width:84px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:10deg;--t:8s"><span><svg viewBox="0 0 120 78" width="84" height="55"><rect x="1" y="1" width="118" height="76" rx="9" fill="rgba(6,22,18,.82)" stroke="#5cf2c0" stroke-opacity=".55"/><circle cx="11" cy="10" r="2.6" fill="#ff6b6b"/><circle cx="19" cy="10" r="2.6" fill="#ffd166"/><circle cx="27" cy="10" r="2.6" fill="#5cf2c0"/><rect x="10" y="24" width="46" height="5" rx="2.5" fill="#5cf2c0"/><rect x="60" y="24" width="30" height="5" rx="2.5" fill="#5cf2c0" opacity=".45"/><rect x="16" y="36" width="70" height="5" rx="2.5" fill="#e6f7f1" opacity=".55"/><rect x="16" y="48" width="52" height="5" rx="2.5" fill="#e6f7f1" opacity=".35"/><rect x="10" y="60" width="8" height="6" rx="1" fill="#5cf2c0"/></svg></span></div></div>
-  <div class="glow" aria-hidden="true"></div>
-  <div class="av px"><img src="../img/joaoagents.png" alt="João Agents" width="136" height="136" fetchpriority="high"></div>
-  <div class="lyr" data-d="1.6" aria-hidden="true" style="z-index:5"><div class="ob f" style="left:-6%;top:246px;width:84px;filter:blur(4px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:0deg;--t:10s"><span><svg viewBox="0 0 100 100" width="84" height="84"><g fill="none" stroke="#5cf2c0" stroke-width="2.4" stroke-linejoin="round"><path d="M50 8 L88 28 L88 72 L50 92 L12 72 L12 28Z"/><path d="M12 28 L50 48 L88 28 M50 48 L50 92"/></g><path d="M50 8 L88 28 L50 48 L12 28Z" fill="#5cf2c0" opacity=".18"/></svg></span></div><div class="ob f" style="left:84%;top:262px;width:64px;filter:blur(3px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:0deg;--t:6s"><span class="orb" style="width:64px;height:64px;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#b8ffe6 22%,#16a37a 78%)"></span></div></div>
-  <div class="fog" aria-hidden="true"></div>
- </div>
- <h1 class="rv" style="animation-delay:.12s">João Agents</h1>
- <div class="hd rv" style="animation-delay:.2s">@joao.alves.gabriel_ai</div>
- <p class="bio rv" style="animation-delay:.26s">I build real AI agents with Claude Code. Screen, errors and results, no hype.</p>
- <div class="chips rv" style="animation-delay:.32s"><span class="chip">Claude Code</span><span class="chip">AI agents</span><span class="chip">Automation</span></div>
+<div class="esq">
+<header class="topo">
+ <div class="av rv" style=""><img src="../img/joaoagents-foto.webp" alt="João Agents" width="118" height="118" fetchpriority="high"></div>
+ <div class="nome rv prata" style="--d:.06s">João Agents</div>
+ <div class="hd rv" style="--d:.1s">@joao.alves.gabriel_ai</div>
+ <h1 class="rv" style="--d:.16s"><span class="prata">Real AI agents.</span><em>Built on screen.</em></h1>
+ <p class="bio rv" style="--d:.22s">I build real AI agents with Claude Code. Screen, errors and results, no hype.</p>
+ <div class="chips rv" style="--d:.28s"><b>Claude Code</b><b>AI agents</b><b>Automation</b></div>
 </header>
-<nav>
-<a class="btn hero rv" style="animation-delay:0.42s" href="https://lendasgringo.gumroad.com/l/myeirv" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8l8-4.5L20 8v8l-8 4.5L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 8l8 4.5L20 8M12 12.5v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="tx"><span class="tt">AI Agent Office Kit</span><span class="ds">Build a 3D office of AI agents. $19, one time</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="btn rv" style="animation-delay:0.50s" href="https://www.youtube.com/@joaoagents" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span><span class="tx"><span class="tt">YouTube</span><span class="ds">Full videos</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="btn rv" style="animation-delay:0.58s" href="https://gojira1998.github.io/joaoagents/en/#waitlist" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="tx"><span class="tt">Join the waitlist</span><span class="ds">Get the next kit first</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="btn rv" style="animation-delay:0.66s" href="https://www.instagram.com/joao.alves.gabriel_ai/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="tx"><span class="tt">Instagram</span><span class="ds">@joao.alves.gabriel_ai</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="btn rv" style="animation-delay:0.74s" href="https://www.tiktok.com/@joaogabriel.ai" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="tx"><span class="tt">TikTok</span><span class="ds">@joaogabriel.ai</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-</nav>
-<footer class="rv" style="animation-delay:.8s">25 agents, one visual office.<small>© 2026 João Agents</small></footer>
+</div>
+<div class="dir">
+<div class="bonus">
+<div class="oferta rv"><div class="in"><span class="k">AI Agent Office Kit</span><h2>Build a 3D office of AI agents</h2><p>25 agents working in one visual office, ready to set up on your machine.</p><ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>The full office, step by step</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay once, keep it forever</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Instant download</li></ul><div class="preco"><b>$19</b><span>one time</span></div><a class="cta" href="https://lendasgringo.gumroad.com/l/myeirv" target="_blank" rel="noopener">Get the kit</a></div></div>
+<a class="bt rv " href="https://gojira1998.github.io/joaoagents/en/#waitlist" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="tx"><span class="tt">Join the waitlist</span><span class="ds">Get the next kit first</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="rot rv">Follow along</div>
+<div class="lista">
+<a class="bt rv " href="https://www.youtube.com/@joaoagents" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span><span class="tx"><span class="tt">YouTube</span><span class="ds">Full videos</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="bt rv " href="https://www.instagram.com/joao.alves.gabriel_ai/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="tx"><span class="tt">Instagram</span><span class="ds">@joao.alves.gabriel_ai</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="bt rv " href="https://www.tiktok.com/@joaogabriel.ai" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="tx"><span class="tt">TikTok</span><span class="ds">@joaogabriel.ai</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<section class="jga rv" aria-label="JGA">
+ <div class="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12L12 36M24 12l12 24M12 36h24" stroke="#E5781B" stroke-width="2.5"/><circle cx="24" cy="12" r="5" fill="#F6F5F3"/><circle cx="12" cy="36" r="5" fill="#F6F5F3"/><circle cx="36" cy="36" r="5" fill="#F6F5F3"/></svg>JGA</div>
+ <h2>Want this working <em>in your business?</em></h2>
+ <p>JGA is the agency behind this profile. We build websites, AI agents, automations and AI video, for companies and for personal projects.</p>
+ <ul><li>Websites</li><li>AI agents</li><li>WhatsApp support</li><li>Automations</li><li>AI video</li></ul>
+ <div class="acoes"><a class="um" href="https://gojira1998.github.io/jga-site/" target="_blank" rel="noopener">Meet JGA</a><a class="dois" href="https://wa.me/5531998234864?text=Hi! I saw João Agents and want to know how JGA can help me with AI." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.9c-.2 1-1 1.7-2 1.7A6 6 0 0 1 8.3 9.3c0-1 .7-1.8 1.7-2l.9 1.8z" fill="currentColor"/></svg>WhatsApp</a></div>
+</section>
+<footer class="rv">25 agents, one visual office.<small>© 2026 João Agents · JGA</small></footer>
+</div>
 </main>
-<div class="grain" aria-hidden="true"></div>
 <script>
 (()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const h=document.querySelector('h1');const fit=()=>{if(!h)return;h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize),max=h.parentNode.clientWidth;while(h.scrollWidth>max&&s>20){s-=1;h.style.fontSize=s+'px'}};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
-document.querySelectorAll('.btn,.eb').forEach(b=>b.addEventListener('pointerdown',e=>{if(rm)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)}));
-if(rm)return;const L=[...document.querySelectorAll('[data-d]')];let sy=scrollY,px=0,py=0,tx=0,ty=0,ts=sy,on=false;
-const go=()=>{tx+=(px-tx)*.07;ty+=(py-ty)*.07;ts+=(sy-ts)*.18;for(const el of L){const d=+el.dataset.d;el.style.transform=`translate3d(${(tx*d*26).toFixed(2)}px,${(ty*d*20-ts*d*.22).toFixed(2)}px,0)`}
-if(Math.abs(px-tx)+Math.abs(py-ty)+Math.abs(sy-ts)>.002)requestAnimationFrame(go);else on=false};
-const kick=()=>{if(!on){on=true;requestAnimationFrame(go)}};
-addEventListener('scroll',()=>{sy=scrollY;kick()},{passive:true});
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;kick()},{passive:true});
-addEventListener('deviceorientation',e=>{if(e.gamma==null)return;px=Math.max(-.5,Math.min(.5,e.gamma/40));py=Math.max(-.5,Math.min(.5,(e.beta-40)/40));kick()},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rm?el.classList.add('in'):io.observe(el));
+document.querySelectorAll('.bt,.oferta a.cta,.jga a').forEach(b=>b.addEventListener('pointerdown',e=>{if(rm)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)}));
 })();
 </script>
+
 </body>
 </html>
