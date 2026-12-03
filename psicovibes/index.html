@@ -7,77 +7,155 @@
 <meta name="description" content="Psicologia do término, do ex e da mente masculina.">
 <meta property="og:title" content="PsicoVibes">
 <meta property="og:description" content="Psicologia do término, do ex e da mente masculina.">
-<meta name="theme-color" content="#111">
+<meta name="theme-color" content="#1c040b">
+<link rel="preload" as="image" href="../img/pv-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#4a0f1f;--ink:#fff6f2;--sub:#f3c9cf;--ac:#ff8fa3;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);}
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#1c040b;--ink:#fff3f1;--sub:#f2c6cd;--ac:#ff8fa3;--ac2:#ffd0d8;--ac3:#c2344f;--glass:rgba(40,6,18,.62);--line:rgba(255,170,190,.24);--hero-ink:#3b0a17;--fimg:url(../img/pv-tex.webp);}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;color:var(--ink);font-family:'Inter',sans-serif;display:flex;justify-content:center;padding:44px 18px 40px}
-main{width:100%;max-width:440px}
-header{text-align:center;margin-bottom:26px}
-.av{width:104px;height:104px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;overflow:hidden;font-family:'Playfair Display',serif;font-size:40px;letter-spacing:1px}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
+html{-webkit-text-size-adjust:100%;background:var(--bg);overflow-x:clip}
+body{min-height:100vh;min-height:100dvh;color:var(--ink);font-family:'Inter',sans-serif;background:var(--bg);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{display:block}
+/* L0 fundo com textura (imagem) */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgw{position:absolute;inset:-6%;will-change:transform}
+.bgw img{width:100%;height:100%;object-fit:cover;animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-2%,0)}}
+.tone{position:absolute;inset:0}
+.wm{position:absolute;inset:0;will-change:transform}
+.dust i{position:absolute;bottom:-10px;border-radius:50%;opacity:0;animation:sobe linear infinite}
+@keyframes sobe{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate3d(var(--dx),-105vh,0);opacity:0}}
+@keyframes cai{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(var(--dx),110vh,0) rotate(220deg);opacity:0}}
+.grain{position:fixed;inset:-50%;z-index:30;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2;overflow-x:clip;width:100%;max-width:440px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px 40px}
+/* PALCO: forma gigante + objetos + avatar */
+.stage{position:relative;height:300px;margin:0 -18px 4px}
+.lyr{position:absolute;inset:0;will-change:transform}
+.forma{position:absolute;left:50%;top:16px;width:264px;height:264px;margin-left:-132px}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.glow{position:absolute;left:50%;top:150px;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(closest-side,var(--glowc,rgba(255,140,60,.75)),transparent);filter:blur(14px);animation:breath 4.6s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.av{position:absolute;left:50%;top:150px;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;overflow:hidden;z-index:3;animation:pop .8s cubic-bezier(.2,1.3,.4,1) both}
+.av img{width:100%;height:100%;object-fit:cover}
 .av.px img{image-rendering:pixelated}
-h1{font-family:'Playfair Display',serif;margin-bottom:6px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.ob{position:absolute;z-index:2}
+.ob>span,.ob>img{display:block;animation:boia var(--t) ease-in-out infinite alternate}
+.ob img{width:100%;height:auto}
+.ob.f{z-index:5}
+.orb{display:block;border-radius:50%;box-shadow:inset -6px -8px 16px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.28)}
+@keyframes boia{from{transform:translate3d(0,-7px,0) rotate(var(--r))}to{transform:translate3d(0,9px,0) rotate(calc(var(--r) + 6deg))}}
+.fog{position:absolute;left:-20px;right:-20px;bottom:-26px;height:110px;z-index:4;pointer-events:none}
+/* TEXTO */
+header{text-align:center;margin-bottom:22px;position:relative;z-index:6}
+h1{position:relative;z-index:6;font-family:'Playfair Display',serif;white-space:nowrap;line-height:1;display:block;margin:0 auto 8px}
+h1 .tag{display:inline-block;vertical-align:.5em}
 .hd{color:var(--sub);font-size:14px;font-weight:500;margin-bottom:12px}
-.bio{font-size:15.5px;line-height:1.5;max-width:340px;margin:0 auto 14px}
+.bio{font-size:15.5px;line-height:1.5;max-width:340px;margin:0 auto 14px;text-wrap:balance}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;letter-spacing:.2px}
-nav{display:flex;flex-direction:column;gap:13px}
-.btn{display:flex;align-items:center;gap:14px;padding:14px 16px;color:inherit;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
-.btn .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* BOTOES */
+nav{display:flex;flex-direction:column;gap:12px;position:relative;z-index:6}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 16px;color:inherit;text-decoration:none;background:var(--glass);border:1px solid var(--line);border-radius:16px;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.btn:hover:before,.btn:focus-visible:before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-3px);border-color:var(--ac)}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+.btn .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.btn:hover .ic{transform:rotate(-8deg) scale(1.08)}
 .btn .ic svg{width:24px;height:24px}
 .btn .tx{flex:1;min-width:0}
-.btn .tt{font-weight:700;font-size:16px;line-height:1.25}
-.btn .ds{font-size:13px;color:var(--sub);margin-top:2px}
-.btn .ar{width:20px;height:20px;flex:none;opacity:.7;transition:transform .18s ease}
-.btn:hover .ar{transform:translate(2px,-2px);opacity:1}
-.btn.hero{padding:18px 18px}
+.btn .tt{display:block;font-weight:700;font-size:16px;line-height:1.25}
+.btn .ds{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.btn .ar{width:20px;height:20px;flex:none;opacity:.75;transition:transform .2s ease}
+.btn:hover .ar{transform:translate(3px,-3px);opacity:1}
+.btn.hero{padding:18px;border:0}
 .btn.hero .tt{font-size:17.5px}
-.eb{display:flex;gap:16px;align-items:center;padding:16px;border-radius:20px;background:#fff6f2;color:#3b0a17;text-decoration:none;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .2s ease}
-.eb:hover{transform:translateY(-3px) rotate(-.3deg)}
-.eb img{width:92px;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.35);flex:none;transform:rotate(-3deg)}
-.eb .k{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#c2344f}
-.eb .n{font-family:'Playfair Display',serif;font-size:21px;line-height:1.15;margin:3px 0 5px}
-.eb .d{font-size:13px;line-height:1.4;color:#6b3240}
-.eb .p{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:14px;background:#4a0f1f;color:#fff6f2;padding:8px 13px;border-radius:999px}
-.sec{font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--sub);margin:22px 4px 2px}
-footer{text-align:center;color:var(--sub);font-size:12.5px;line-height:1.5;margin-top:30px}
-footer small{display:block;opacity:.7;margin-top:6px;font-size:11px}
-.rv{opacity:0;transform:translateY(10px);animation:rv .55s cubic-bezier(.2,.7,.2,1) forwards}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.sec{font-size:13px;font-weight:600;color:var(--sub);margin:20px 4px 0}
+footer{text-align:center;color:var(--sub);font-size:12.5px;line-height:1.5;margin-top:30px;position:relative;z-index:6}
+footer small{display:block;opacity:.75;margin-top:6px;font-size:11px}
+/* cascata */
+.rv{opacity:0;transform:translateY(14px);animation:rv .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rv{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.rv{animation:none;opacity:1;transform:none}.btn,.eb{transition:none}}
 .btn:focus-visible,.eb:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.dust{display:none}}
 
-    body{background:radial-gradient(800px 500px at 50% -10%,#c2344f 0,transparent 65%),radial-gradient(600px 600px at 110% 100%,#8d1e3a 0,transparent 60%),linear-gradient(180deg,#6b1428,#3b0a17)}
-    .av{box-shadow:0 0 0 4px rgba(255,255,255,.15),0 20px 60px rgba(0,0,0,.45)}
-    h1{font-size:46px;font-weight:700}
-    h1 i{font-style:italic;color:var(--ac);font-weight:600}
-    .chip{border:1px solid var(--line);background:rgba(255,255,255,.06)}
-    .btn{background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(6px)}
-    .btn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-    .btn.hero{background:#fff6f2;color:#4a0f1f}.btn.hero .ds{color:#8d1e3a}
-    .ic{background:rgba(255,255,255,.12);color:#fff}.btn.hero .ic{background:#4a0f1f;color:#ff8fa3}</style>
+
+.tone{background:linear-gradient(180deg,rgba(28,4,11,.35) 0%,rgba(28,4,11,.5) 26%,rgba(28,4,11,.78) 40%,rgba(28,4,11,.86) 60%,rgba(28,4,11,.94) 100%)}
+.bgw img{filter:blur(2.5px) saturate(1.15)}
+.forma{width:290px;height:267px;margin-left:-145px;top:22px}
+.forma svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 28px 50px rgba(194,52,79,.45))}
+.ring{display:none}
+.av{top:146px;box-shadow:0 0 0 4px rgba(255,243,241,.9),0 0 0 9px rgba(255,143,163,.35),0 24px 50px rgba(0,0,0,.55)}
+.glow{--glowc:rgba(255,120,150,.7);top:146px}
+.fog{background:radial-gradient(60% 100% at 50% 100%,rgba(28,4,11,.92),transparent 75%)}
+h1{font-size:50px;font-weight:800;letter-spacing:-.5px;color:var(--ink);text-shadow:0 2px 24px rgba(255,143,163,.35)}
+.btn{border-radius:20px}
+.btn .ic{background:rgba(255,143,163,.16);color:var(--ac2);border-radius:50%}
+.btn.hero{background:linear-gradient(120deg,#ff9fb0,#e0405f);color:#fff;box-shadow:0 16px 40px rgba(224,64,95,.4)}
+.btn.hero .ds{color:#ffe3e8}.btn.hero .ic{background:#3b0a17;color:#ff9fb0}
+.eb{position:relative;display:flex;gap:14px;align-items:center;padding:16px 16px 16px 118px;min-height:150px;margin-top:34px;border-radius:22px;background:linear-gradient(135deg,#fff6f2,#ffdfe4);color:#3b0a17;text-decoration:none;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.6) inset;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.eb:hover{transform:translateY(-4px)}.eb:active{transform:scale(.98)}
+.eb .cv{position:absolute;left:14px;bottom:14px;width:96px;transform:rotate(-7deg);transform-origin:bottom left;transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.eb:hover .cv{transform:rotate(-3deg) translateY(-6px) scale(1.04)}
+.eb .cv img{width:100%;border-radius:7px;box-shadow:0 16px 30px rgba(59,10,23,.5)}
+.eb .cv:after{content:"";position:absolute;inset:0;border-radius:7px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%) -100% 0/250% 100% no-repeat;animation:brilho 4.5s ease-in-out infinite}
+@keyframes brilho{0%,60%{background-position:-100% 0}100%{background-position:150% 0}}
+.eb .k{display:block;font-size:12.5px;font-weight:700;color:#c2344f}
+.eb .n{display:block;font-family:'Playfair Display',serif;font-weight:800;font-size:21px;line-height:1.12;margin:3px 0 5px}
+.eb .d{display:block;font-size:13px;line-height:1.4;color:#6b3240}
+.eb .p{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:14px;background:#3b0a17;color:#fff6f2;padding:9px 14px;border-radius:999px;animation:pulso 2.8s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(194,52,79,.45)}50%{box-shadow:0 0 0 8px rgba(194,52,79,0)}}
+</style>
 </head>
 <body>
+<div class="scene" aria-hidden="true">
+ <div class="bgw" data-d=".35"><img src="../img/pv-bg.webp" alt="" fetchpriority="high"></div>
+ <div class="tone"></div>
+ <div class="wm" data-d=".7"><svg width="440" height="1000" viewBox="0 0 440 1000" style="position:absolute;left:50%;margin-left:-220px;top:0;opacity:.22"><path d="M50 88 C 18 66 2 48 4 28 C 6 10 22 2 34 4 C 42 5 47 10 50 16 C 53 10 58 5 66 4 C 78 2 94 10 96 28 C 98 48 82 66 50 88Z" fill="none" stroke="#ff8fa3" stroke-width="0.9" transform="translate(-60 40) scale(2.6) rotate(-14 50 45)"/><path d="M50 88 C 18 66 2 48 4 28 C 6 10 22 2 34 4 C 42 5 47 10 50 16 C 53 10 58 5 66 4 C 78 2 94 10 96 28 C 98 48 82 66 50 88Z" fill="none" stroke="#ff8fa3" stroke-width="1" transform="translate(300 420) scale(2.2) rotate(12 50 45)"/><path d="M50 88 C 18 66 2 48 4 28 C 6 10 22 2 34 4 C 42 5 47 10 50 16 C 53 10 58 5 66 4 C 78 2 94 10 96 28 C 98 48 82 66 50 88Z" fill="none" stroke="#ff8fa3" stroke-width="0.8" transform="translate(-40 760) scale(3) rotate(8 50 45)"/></svg></div>
+ <div class="dust"><i style="left:76.8%;top:0;bottom:auto;width:8px;height:6px;border-radius:60% 0;background:#ffffff;--o:0.42;--dx:13px;animation-name:cai;animation-duration:9.2s;animation-delay:-13.4s"></i><i style="left:91.5%;top:0;bottom:auto;width:9px;height:7px;border-radius:60% 0;background:#ffffff;--o:0.43;--dx:-33px;animation-name:cai;animation-duration:16.6s;animation-delay:-7.2s"></i><i style="left:3.9%;top:0;bottom:auto;width:9px;height:7px;border-radius:60% 0;background:#ffffff;--o:0.67;--dx:-37px;animation-name:cai;animation-duration:10.4s;animation-delay:-0.3s"></i><i style="left:3.6%;top:0;bottom:auto;width:5px;height:3px;border-radius:60% 0;background:#ff8fa3;--o:0.60;--dx:7px;animation-name:cai;animation-duration:10.7s;animation-delay:-0.9s"></i><i style="left:59.9%;top:0;bottom:auto;width:6px;height:4px;border-radius:60% 0;background:#ff8fa3;--o:0.43;--dx:-37px;animation-name:cai;animation-duration:16.1s;animation-delay:-2.0s"></i><i style="left:25.9%;top:0;bottom:auto;width:9px;height:7px;border-radius:60% 0;background:#ffd0d8;--o:0.44;--dx:-39px;animation-name:cai;animation-duration:16.6s;animation-delay:-5.3s"></i><i style="left:11.1%;top:0;bottom:auto;width:6px;height:4px;border-radius:60% 0;background:#ff8fa3;--o:0.54;--dx:13px;animation-name:cai;animation-duration:17.8s;animation-delay:-7.4s"></i><i style="left:19.6%;top:0;bottom:auto;width:5px;height:3px;border-radius:60% 0;background:#ffd0d8;--o:0.59;--dx:27px;animation-name:cai;animation-duration:17.2s;animation-delay:-14.2s"></i><i style="left:43.2%;top:0;bottom:auto;width:5px;height:3px;border-radius:60% 0;background:#ffffff;--o:0.83;--dx:31px;animation-name:cai;animation-duration:10.1s;animation-delay:-1.6s"></i><i style="left:32.7%;top:0;bottom:auto;width:8px;height:6px;border-radius:60% 0;background:#ffffff;--o:0.57;--dx:19px;animation-name:cai;animation-duration:11.7s;animation-delay:-6.5s"></i><i style="left:65.0%;top:0;bottom:auto;width:8px;height:6px;border-radius:60% 0;background:#ffffff;--o:0.73;--dx:-15px;animation-name:cai;animation-duration:14.2s;animation-delay:-11.5s"></i><i style="left:11.7%;top:0;bottom:auto;width:7px;height:5px;border-radius:60% 0;background:#ffffff;--o:0.82;--dx:35px;animation-name:cai;animation-duration:17.0s;animation-delay:-17.2s"></i><i style="left:87.9%;top:0;bottom:auto;width:5px;height:3px;border-radius:60% 0;background:#ff8fa3;--o:0.37;--dx:24px;animation-name:cai;animation-duration:15.0s;animation-delay:-7.7s"></i><i style="left:96.2%;top:0;bottom:auto;width:7px;height:5px;border-radius:60% 0;background:#ffffff;--o:0.66;--dx:-5px;animation-name:cai;animation-duration:17.0s;animation-delay:-17.8s"></i><i style="left:38.3%;top:0;bottom:auto;width:5px;height:3px;border-radius:60% 0;background:#ffd0d8;--o:0.43;--dx:-20px;animation-name:cai;animation-duration:13.5s;animation-delay:-7.7s"></i><i style="left:85.8%;top:0;bottom:auto;width:5px;height:3px;border-radius:60% 0;background:#ffffff;--o:0.56;--dx:-7px;animation-name:cai;animation-duration:16.6s;animation-delay:-16.1s"></i></div>
+</div>
 <main>
 <header>
-<div class="av rv"><img src="../img/psicovibes.jpg" alt="PsicoVibes" width="104" height="104"></div>
-<h1 class="rv" style="animation-delay:.04s">Psico<i>Vibes</i></h1>
-<div class="hd rv" style="animation-delay:.06s">@psicovibes1998</div>
-<p class="bio rv" style="animation-delay:.08s">Psicologia do término, do ex e da mente masculina.</p>
-<div class="chips rv" style="animation-delay:.1s"><span class="chip">Término</span><span class="chip">Contato zero</span><span class="chip">Autoestima</span></div>
+ <div class="stage" aria-hidden="false">
+  <div class="lyr" data-d=".5" aria-hidden="true"><div class="forma"><svg viewBox="0 0 290 267" aria-hidden="true"><defs><clipPath id="hc"><path d="M145 262 C 52 200 6 148 8 88 C 10 34 54 6 92 8 C 116 9 134 24 145 44 C 156 24 174 9 198 8 C 236 6 280 34 282 88 C 284 148 238 200 145 262Z"/></clipPath><radialGradient id="hv" cx=".5" cy=".35" r=".7"><stop offset=".55" stop-color="#1c040b" stop-opacity="0"/><stop offset="1" stop-color="#1c040b" stop-opacity=".6"/></radialGradient></defs><path d="M145 262 C 52 200 6 148 8 88 C 10 34 54 6 92 8 C 116 9 134 24 145 44 C 156 24 174 9 198 8 C 236 6 280 34 282 88 C 284 148 238 200 145 262Z" fill="none" stroke="rgba(255,143,163,.45)" stroke-width="2" transform="translate(145 135) scale(1.16) translate(-145 -135)"/><path d="M145 262 C 52 200 6 148 8 88 C 10 34 54 6 92 8 C 116 9 134 24 145 44 C 156 24 174 9 198 8 C 236 6 280 34 282 88 C 284 148 238 200 145 262Z" fill="none" stroke="rgba(255,243,241,.18)" stroke-width="1.5" transform="translate(145 135) scale(1.32) translate(-145 -135)"/><g clip-path="url(#hc)"><image href="../img/pv-tex.webp" x="-120" y="-10" width="530" height="300" preserveAspectRatio="xMidYMid slice"/><rect width="290" height="267" fill="url(#hv)"/></g><path d="M145 262 C 52 200 6 148 8 88 C 10 34 54 6 92 8 C 116 9 134 24 145 44 C 156 24 174 9 198 8 C 236 6 280 34 282 88 C 284 148 238 200 145 262Z" fill="none" stroke="rgba(255,243,241,.7)" stroke-width="3"/></svg></div></div>
+  <div class="lyr" data-d=".9" aria-hidden="true"><div class="ob b" style="left:-8%;top:40px;width:96px;filter:blur(1px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:-24deg;--t:8s"><img src="../img/pv-rosa.webp" alt="" width="96" loading="eager" decoding="async"></div><div class="ob b" style="left:82%;top:26px;width:46px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:14deg;--t:6s"><span><svg viewBox="0 0 100 92" width="46" height="42"><defs><radialGradient id="hff7a9046" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ff7a90"/><stop offset="1" stop-color="#b0122e"/></radialGradient></defs><path d="M50 88 C 18 66 2 48 4 28 C 6 10 22 2 34 4 C 42 5 47 10 50 16 C 53 10 58 5 66 4 C 78 2 94 10 96 28 C 98 48 82 66 50 88Z" fill="url(#hff7a9046)"/><ellipse cx="28" cy="22" rx="11" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 28 22)"/><path d="M50 30 L44 46 L54 56 L46 72" fill="none" stroke="#3a0a14" stroke-width="3.5" stroke-linejoin="round"/></svg></span></div><div class="ob b" style="left:12%;top:196px;width:30px;filter:blur(1px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:-12deg;--t:5s"><span><svg viewBox="0 0 100 92" width="30" height="28"><defs><radialGradient id="hff9fb030" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#c2344f"/></radialGradient></defs><path d="M50 88 C 18 66 2 48 4 28 C 6 10 22 2 34 4 C 42 5 47 10 50 16 C 53 10 58 5 66 4 C 78 2 94 10 96 28 C 98 48 82 66 50 88Z" fill="url(#hff9fb030)"/><ellipse cx="28" cy="22" rx="11" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 28 22)"/></svg></span></div><div class="ob b" style="left:76%;top:170px;width:104px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:16deg;--t:7.5s"><img src="../img/pv-cel.webp" alt="" width="104" loading="eager" decoding="async"></div></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="av"><img src="../img/psicovibes.jpg" alt="PsicoVibes" width="136" height="136" fetchpriority="high"></div>
+  <div class="lyr" data-d="1.6" aria-hidden="true" style="z-index:5"><div class="ob f" style="left:-10%;top:244px;width:120px;filter:blur(4px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:8deg;--t:9s"><img src="../img/pv-petalas.webp" alt="" width="120" loading="eager" decoding="async"></div><div class="ob f" style="left:82%;top:262px;width:64px;filter:blur(3px) drop-shadow(0 12px 14px rgba(0,0,0,.35));--r:-8deg;--t:6.5s"><span><svg viewBox="0 0 100 92" width="64" height="59"><defs><radialGradient id="hff7a9064" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ff7a90"/><stop offset="1" stop-color="#a80f2a"/></radialGradient></defs><path d="M50 88 C 18 66 2 48 4 28 C 6 10 22 2 34 4 C 42 5 47 10 50 16 C 53 10 58 5 66 4 C 78 2 94 10 96 28 C 98 48 82 66 50 88Z" fill="url(#hff7a9064)"/><ellipse cx="28" cy="22" rx="11" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 28 22)"/><path d="M50 30 L44 46 L54 56 L46 72" fill="none" stroke="#3a0a14" stroke-width="3.5" stroke-linejoin="round"/></svg></span></div></div>
+  <div class="fog" aria-hidden="true"></div>
+ </div>
+ <h1 class="rv" style="animation-delay:.12s">PsicoVibes</h1>
+ <div class="hd rv" style="animation-delay:.2s">@psicovibes1998</div>
+ <p class="bio rv" style="animation-delay:.26s">Psicologia do término, do ex e da mente masculina.</p>
+ <div class="chips rv" style="animation-delay:.32s"><span class="chip">Término</span><span class="chip">Contato zero</span><span class="chip">Autoestima</span></div>
 </header>
 <nav>
-<a class="eb rv" style="animation-delay:.12s" href="https://pay.kiwify.com.br/tXx7Mns" target="_blank" rel="noopener"><img src="../img/ebook.jpg" alt="Capa do guia A Mente Sombria Vol. 2" width="92"><span><span class="k">Guia em PDF</span><span class="n" style="display:block">A Mente Sombria Vol. 2</span><span class="d" style="display:block">Quando ela te procura: o plano de 7 dias pra se reconstruir sem joguinho.</span><span class="p">Quero o guia · R$ 19,90</span></span></a>
-<div class="sec rv" style="animation-delay:.18s">Onde me acompanhar</div>
-<a class="btn hero rv" style="animation-delay:0.19s" href="https://www.youtube.com/@PsicoVibes-n8q" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span><span class="tx"><span class="tt">Vídeo novo toda semana</span><span class="ds" style="display:block">Assista no YouTube</span></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="btn rv" style="animation-delay:0.26s" href="https://open.spotify.com/show/3v9RYAOCmR3d105s5mHtwy" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9.6c3.2-1 6.6-.7 9.2.8M8.1 12.6c2.6-.7 5.3-.5 7.4.7M8.7 15.4c2-.5 4-.3 5.6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tx"><span class="tt">Spotify</span><span class="ds" style="display:block">Ouça no carro ou na academia</span></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="btn rv" style="animation-delay:0.33s" href="https://www.instagram.com/psicovibes1998/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="tx"><span class="tt">Instagram</span><span class="ds" style="display:block">@psicovibes1998</span></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="btn rv" style="animation-delay:0.40s" href="https://www.tiktok.com/@psicovibes_yt" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="tx"><span class="tt">TikTok</span><span class="ds" style="display:block">@psicovibes_yt</span></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="eb rv" style="animation-delay:.42s" href="https://pay.kiwify.com.br/tXx7Mns" target="_blank" rel="noopener"><span class="cv"><img src="../img/ebook.jpg" alt="Capa do guia A Mente Sombria Vol. 2" width="96" height="136"></span><span><span class="k">Guia em PDF</span><span class="n">A Mente Sombria Vol.&nbsp;2</span><span class="d">Quando ela te procura: o plano de 7 dias pra se reconstruir sem joguinho.</span><span class="p">Quero o guia, R$ 19,90</span></span></a>
+<div class="sec rv" style="animation-delay:.5s">Onde me acompanhar</div>
+<a class="btn hero rv" style="animation-delay:0.50s" href="https://www.youtube.com/@PsicoVibes-n8q" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span><span class="tx"><span class="tt">Vídeo novo toda semana</span><span class="ds">Assista no YouTube</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn rv" style="animation-delay:0.58s" href="https://open.spotify.com/show/3v9RYAOCmR3d105s5mHtwy" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9.6c3.2-1 6.6-.7 9.2.8M8.1 12.6c2.6-.7 5.3-.5 7.4.7M8.7 15.4c2-.5 4-.3 5.6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tx"><span class="tt">Spotify</span><span class="ds">Ouça no carro ou na academia</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn rv" style="animation-delay:0.66s" href="https://www.instagram.com/psicovibes1998/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="tx"><span class="tt">Instagram</span><span class="ds">@psicovibes1998</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn rv" style="animation-delay:0.74s" href="https://www.tiktok.com/@psicovibes_yt" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="tx"><span class="tt">TikTok</span><span class="ds">@psicovibes_yt</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </nav>
-<footer class="rv" style="animation-delay:.5s">Conteúdo informativo, não substitui acompanhamento psicológico.<small>© 2026 PsicoVibes</small></footer>
+<footer class="rv" style="animation-delay:.8s">Conteúdo informativo, não substitui acompanhamento psicológico.<small>© 2026 PsicoVibes</small></footer>
 </main>
+<div class="grain" aria-hidden="true"></div>
+<script>
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=document.querySelector('h1');const fit=()=>{if(!h)return;h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize),max=h.parentNode.clientWidth;while(h.scrollWidth>max&&s>20){s-=1;h.style.fontSize=s+'px'}};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
+document.querySelectorAll('.btn,.eb').forEach(b=>b.addEventListener('pointerdown',e=>{if(rm)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)}));
+if(rm)return;const L=[...document.querySelectorAll('[data-d]')];let sy=scrollY,px=0,py=0,tx=0,ty=0,ts=sy,on=false;
+const go=()=>{tx+=(px-tx)*.07;ty+=(py-ty)*.07;ts+=(sy-ts)*.18;for(const el of L){const d=+el.dataset.d;el.style.transform=`translate3d(${(tx*d*26).toFixed(2)}px,${(ty*d*20-ts*d*.22).toFixed(2)}px,0)`}
+if(Math.abs(px-tx)+Math.abs(py-ty)+Math.abs(sy-ts)>.002)requestAnimationFrame(go);else on=false};
+const kick=()=>{if(!on){on=true;requestAnimationFrame(go)}};
+addEventListener('scroll',()=>{sy=scrollY;kick()},{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;kick()},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;px=Math.max(-.5,Math.min(.5,e.gamma/40));py=Math.max(-.5,Math.min(.5,(e.beta-40)/40));kick()},{passive:true});
+})();
+</script>
 </body>
 </html>
