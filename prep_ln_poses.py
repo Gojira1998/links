@@ -15,7 +15,7 @@ ROSTER = {"ironman": "vingadores-doomsday/sprites/7-iron-man", "spiderman": "vin
           "naruto": "naruto/sprites/1-naruto-uzumaki", "sasuke": "naruto/sprites/2-sasuke-uchiha", "gojo": "jujutsu-kaisen/sprites/2-satoru-gojo",
           "sukuna": "jujutsu-kaisen/sprites/3-ryomen-sukuna", "seiya": "cavaleiros-do-zodiaco/sprites/1-seiya", "asta": "black-clover/sprites/1-asta",
           "yugi": "yu-gi-oh/sprites/1-yami-yugi", "godzilla": "godzilla/sprites/1-godzilla"}
-PARADO_ESQ = {"godzilla", "ironman"}  # conferido 03/12 noite: Sukuna ja nasce olhando pra direita; Homem de Ferro olha pra esquerda
+PARADO_ESQ = {"godzilla", "sukuna"}  # conferido 03/12 noite com zoom no rosto: Sukuna nasce olhando pra esquerda; Homem de Ferro ja nasce olhando pra direita
 GOLPE_ESQ = set()  # preencher se a conferencia mostrar golpe virado errado
 
 
