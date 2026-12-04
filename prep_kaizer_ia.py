@@ -1,13 +1,14 @@
-"""04/12: Kaizer Uchiha gerado no Flow do Hub 03 (Nano Banana 2) a partir da montagem do prep_kaizer.py.
+"""04/12: Kaizer Uchiha ORIGINAL desenhado do zero no Flow do Hub 03 (Nano Banana 2, sem imagem de referencia; prompt em _sprites_novos/kaizer/prompt_original.txt).
+So remete aos outros (cabelo, olhos, faixa, nucleo no peito, capa, espadao, chamas), nunca pintar sprite de outro personagem.
 Tira o fundo verde, recorta e deixa no tamanho dos outros lutadores (cabe em 360x420).
-py -3.11 -X utf8 prep_kaizer_ia.py [_sprites_novos/kaizer/kaizer_flow1.png]"""
+py -3.11 -X utf8 prep_kaizer_ia.py [_sprites_novos/kaizer/kaizer_orig2.png]"""
 import os, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, "_sprites_novos", "kaizer", "kaizer_flow1.png")
+src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, "_sprites_novos", "kaizer", "kaizer_orig2.png")
 D = os.path.join(AQUI, "img", "ln")
 
 a = np.array(Image.open(src).convert("RGB")).astype(int)
