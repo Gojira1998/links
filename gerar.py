@@ -672,7 +672,7 @@ h1 em{display:block;font-family:'IBM Plex Serif',serif;font-style:italic;font-we
 <footer class="rv">{E(c['rodape'])}<small>© 2026 {E(c['titulo'])} · JGA</small></footer>
 </div>
 </main>"""
-    return doc(c, "family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@1,500", css, corpo)
+    return doc(c, "family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@1,500", css + c.get("css_extra", ""), corpo)
 
 
 # ---------------- CONTEUDO (links intocados da v2) ----------------
@@ -707,12 +707,21 @@ CONTAS = [
  dict(slug="joaoagentsbr", lang="pt-BR", titulo="João Agents IA BR", handle="@gojira.ai.1998", cor="#0B0B0C", av="../img/jabr-av.webp",
       bio="Automação de verdade com IA. Mostro a tela, o erro e o resultado, sem guru.", chips=["Agentes de IA", "Claude Code", "YouTube com IA"],
       h1=("Automação com IA.", "Na tela, sem guru."),
-      bonus=[("oferta", "PDF", "Do nicho ao canal monetizado", "O método inteiro, em ordem: escolher o nicho, produzir com IA e chegar na monetização.",
+      bonus=[("bt", "kit", "Bônus e prêmios", "Os materiais grátis dos posts estão aqui", "https://gojira1998.github.io/joaoagents/#materiais", "destaque"),
+             ("oferta", "PDF", "Do nicho ao canal monetizado", "O método inteiro, em ordem: escolher o nicho, produzir com IA e chegar na monetização.",
               ["Passo a passo na ordem certa", "O que usar em cada etapa", "Pra ler no celular"], "", "", "Quero o PDF", "https://gojira1998.github.io/joaoagents/#pdf-youtube")],
       links=[("yt", "YouTube", "Agentes, automação e renda com IA", "https://www.youtube.com/@joaoagentsiabr"),
              ("ig", "Instagram", "@gojira.ai.1998", "https://www.instagram.com/gojira.ai.1998/"),
              ("tt", "TikTok", "@gojira.ia_", "https://www.tiktok.com/@gojira.ia_")],
-      rodape="Sem guru: tela, erro e resultado.", f=joao),
+      rodape="Sem guru: tela, erro e resultado.", f=joao,
+      # botao de bonus em destaque (so nesta pagina; a joaoagents em ingles nao muda)
+      css_extra="""
+.bt.destaque{padding:18px 16px;border-color:rgba(247,160,74,.6);background:linear-gradient(120deg,#2a1a0c,#161210 70%);box-shadow:0 0 0 1px rgba(247,160,74,.15),0 10px 34px rgba(229,120,27,.22)}
+.bt.destaque .ic{width:50px;height:50px;background:linear-gradient(100deg,#FFD08A,#F7A04A 45%,#E5781B);color:#1a0d00}
+.bt.destaque .tt{font-size:18px}
+.bt.destaque .ds{color:#e8d9c4}
+.bt.destaque .ar{color:var(--ac);opacity:1}
+"""),
 ]
 
 for c in CONTAS:
