@@ -707,7 +707,7 @@ CONTAS = [
  dict(slug="joaoagentsbr", lang="pt-BR", titulo="João Agents IA BR", handle="@gojira.ai.1998", cor="#0B0B0C", av="../img/jabr-av.webp",
       bio="Automação de verdade com IA. Mostro a tela, o erro e o resultado, sem guru.", chips=["Agentes de IA", "Claude Code", "YouTube com IA"],
       h1=("Automação com IA.", "Na tela, sem guru."),
-      bonus=[("bt", "kit", "Bônus e prêmios", "Os materiais grátis dos posts estão aqui", "https://gojira1998.github.io/joaoagents/#materiais", "destaque"),
+      bonus=[("bt", "kit", "Baú de bônus", "Os materiais grátis dos posts estão aqui", "https://gojira1998.github.io/links/joaoagentsbr/bau/", "destaque"),
              ("oferta", "PDF", "Do nicho ao canal monetizado", "O método inteiro, em ordem: escolher o nicho, produzir com IA e chegar na monetização.",
               ["Passo a passo na ordem certa", "O que usar em cada etapa", "Pra ler no celular"], "", "", "Quero o PDF", "https://gojira1998.github.io/joaoagents/#pdf-youtube")],
       links=[("yt", "YouTube", "Agentes, automação e renda com IA", "https://www.youtube.com/@joaoagentsiabr"),
