@@ -25,11 +25,14 @@ a{color:inherit;text-decoration:none}
 .pag{max-width:520px;margin:0 auto;padding-bottom:110px}
 
 /* topo */
-.topo{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--muro)}
-.topo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
-.topo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,var(--fundo),transparent)}
+.aviso{display:block;background:var(--tinta);color:#141414;text-align:center;font:600 15px/1.3 Barlow,sans-serif;padding:11px 16px}
+.aviso s{opacity:.65}
+.aviso b{font-weight:800}
+.aviso:focus-visible{outline:3px solid var(--cal);outline-offset:-3px}
+.topo{padding:34px 22px 0}
+.topo img{width:170px;height:auto;display:block;border-radius:18px;border:1px solid var(--linha)}
 
-.cab{padding:0 22px;margin-top:-18px;position:relative;z-index:2}
+.cab{padding:26px 22px 0}
 h1{font:800 44px/0.95 "Barlow Condensed",sans-serif;letter-spacing:.2px;text-transform:uppercase}
 h1 .faixa{position:relative;display:inline-block;padding:0 8px;margin-left:-8px;color:var(--fundo);z-index:0}
 h1 .faixa::before{content:"";position:absolute;inset:6% 0 2% 0;background:var(--tinta);z-index:-1;
@@ -53,7 +56,9 @@ h1 .faixa::before{content:"";position:absolute;inset:6% 0 2% 0;background:var(--
   padding:6px 10px;border-radius:6px;letter-spacing:.4px}
 .promo h2{font:800 30px/1 "Barlow Condensed";text-transform:uppercase;margin-top:6px}
 .promo p{color:var(--cinza);margin-top:6px}
-.preco{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.de{margin-top:12px;color:var(--cinza);font-size:16px}
+.de s{text-decoration-color:var(--tinta);text-decoration-thickness:2px}
+.preco{display:flex;align-items:baseline;gap:6px;margin-top:2px}
 .preco small{font:600 18px "Barlow Condensed";color:var(--cinza)}
 .preco b{font:800 54px/0.9 "Barlow Condensed";color:var(--tinta)}
 .preco i{font:800 22px "Barlow Condensed";color:var(--tinta);font-style:normal;align-self:flex-start;margin-top:4px}
@@ -106,7 +111,8 @@ footer{text-align:center;color:#77756f;font-size:13px;margin-top:36px;padding:0 
 </head>
 <body>
 <main class="pag">
-  <div class="topo"><img src="hero.jpg" alt="Logo da GV Pinturas na parede e baldes de tinta, massa corrida, textura e selador" width="1400" height="933"></div>
+  <a class="aviso" href="#promo">Promoção: portão de <s>R$ 749,99</s> por <b>R$ 549,99</b> com material incluso <span aria-hidden="true">›</span></a>
+  <div class="topo"><img src="logo.jpg" alt="GV Pinturas" width="450" height="365"></div>
 
   <section class="cab">
     <h1>Pintor em<br><span class="faixa">Sete Lagoas</span></h1>
@@ -118,10 +124,11 @@ footer{text-align:center;color:#77756f;font-size:13px;margin-top:36px;padding:0 
     <p class="nota">Responde o próprio Gustavo</p>
   </section>
 
-  <section class="promo" aria-labelledby="t-promo">
+  <section class="promo" id="promo" aria-labelledby="t-promo">
     <span class="sel">PROMOÇÃO</span>
     <h2 id="t-promo">Pinte seu portão</h2>
     <p>Com o material incluso. Seu portão novo de novo, sem dor de cabeça.</p>
+    <p class="de">De <s>R$ 749,99</s></p>
     <div class="preco"><small>por</small><b>R$ 549</b><i>,99</i></div>
     <a class="bt bt-promo" href="https://wa.me/5531975148133?text=Ol%C3%A1%2C%20Gustavo!%20Vi%20a%20promo%C3%A7%C3%A3o%20do%20port%C3%A3o%20com%20material%20incluso%20e%20quero%20pintar%20o%20meu." target="_blank" rel="noopener">Quero pintar meu portão</a>
   </section>
